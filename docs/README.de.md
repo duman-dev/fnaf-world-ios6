@@ -1,6 +1,6 @@
 # FNaF World für iOS 6
 
-[English](../README.md) | [Türkçe](README.tr.md) | [Deutsch](README.de.md)
+[🇬🇧 English](../README.md) | [🇹🇷 Türkçe](README.tr.md) | [🇩🇪 Deutsch](README.de.md)
 
 **Download (unsignierte IPA): [Game Jolt](https://gamejolt.com/games/fnafworldios6/1125065)**
 
@@ -26,12 +26,10 @@ Die Engine wurde für dieses eine Spiel geschrieben. Andere Fusion-Titel laufen 
 6. [Steuerung](#-steuerung)
 7. [Debug-Menü](#-debug-menü)
 8. [Prüfung der Binärdatei](#-prüfung-der-binärdatei)
-9. [Aus dem Quellcode bauen](#-aus-dem-quellcode-bauen)
-10. [Aufbau des Repositorys](#-aufbau-des-repositorys)
-11. [Testumgebung](#-testumgebung)
-12. [Status und bekannte Probleme](#-status-und-bekannte-probleme)
-13. [Rechtliches](#-rechtliches)
-14. [Bilder vom Gerät](#-bilder-vom-gerät)
+9. [Aufbau des Repositorys](#-aufbau-des-repositorys)
+10. [Status und bekannte Probleme](#-status-und-bekannte-probleme)
+11. [Rechtliches](#-rechtliches)
+12. [Bilder vom Gerät](#-bilder-vom-gerät)
 
 ## 📥 Download und Installation
 
@@ -137,27 +135,6 @@ Aus dem finalen Build mit der iOS-Cross-Toolchain (`lipo`, `otool`, `size`) und 
 
 Kurz: `Mach-O armv7 executable`, `LC_VERSION_MIN_IPHONEOS 6.0`, `__TEXT` 147.456 B, ausführbare Datei 195.260 B, 0 Verknüpfungen zu WebKit oder JavaScriptCore. Eingebundene Frameworks: UIKit, Foundation, QuartzCore, OpenGLES, CoreText, CoreGraphics, AVFoundation, AudioToolbox und libz.
 
-## 🔨 Aus dem Quellcode bauen
-
-Du brauchst deine eigene Kopie des Android-APKs. Nichts daraus wird hier verteilt.
-
-Voraussetzungen: ein Linux-Rechner mit iOS-Cross-Toolchain (clang und ld für `armv7-apple-ios6.0`, zum Beispiel aus [cctools-port](https://github.com/tpoechtrager/cctools-port) gebaut) und ein iPhoneOS-SDK. Die Standardpfade in `ios/build.sh` sind `~/tools/ios/swift/linux/iphone/bin` und `~/tools/ios/sdks/iPhoneOS9.3.sdk`; mit `TOOLCHAIN` und `SDK` änderbar. Außerdem: Python 3 mit `numpy` und `pillow`, `unzip`, `ffmpeg`, `ffprobe` und `bc`.
-
-```sh
-# 1. Dein APK in das iOS-Asset-Set umwandeln (etwa 1,5 Minuten).
-#    Erzeugt game.ccn, assets.pak, images.inf, masks.bin, Audio, Schriften, Icons
-#    (und das Easter Egg des Titelbildschirms, wenn art/dog_cut.png vorhanden ist).
-tools/prepare_assets.sh /path/to/your/game.apk
-
-# 2. Optional: Textur-Aufwärmliste, aufgezeichnet mit der Headless-Testumgebung.
-tools/make_hot.sh                 # schreibt build/hot.bin
-
-# 3. Kompilieren und die unsignierte IPA packen.
-cd ios && ./build.sh              # schreibt build/FW6-unsigned.ipa
-```
-
-Alles, was aus dem APK entsteht, landet in `build/`, `raw/`, `extracted/` und `ios/resources/`; all das wird von git ignoriert.
-
 ## 📁 Aufbau des Repositorys
 
 | Pfad | Inhalt |
@@ -169,19 +146,6 @@ Alles, was aus dem APK entsteht, landet in `build/`, `raw/`, `extracted/` und `i
 | `tools/` | Asset-Pipeline: CCN-Parser, Bild-Extraktion, Pak-Builder, Masken-Builder, Audio-Konvertierung, Icon-Helfer |
 | `art/dog_cut.png` | Originalgrafik für das Easter Egg im Titelbildschirm |
 | `docs/` | Banner, Gerätefotos, übersetzte READMEs |
-
-## 🧪 Testumgebung
-
-Die Engine lässt sich auch auf dem Desktop mit einem Software-Renderer bauen, sodass sich das Verhalten ohne Gerät prüfen lässt:
-
-```sh
-cd engine
-make fwtest && ./fwtest 2 s90 pmenu.ppm   # bei Frame 2 starten, 90 Schritte laufen lassen, Schnappschuss schreiben
-make debug                                # -DFW_DEBUG aktiviert die FWENV-Debug-Schalter
-make dev/dbg50 && ./dev/dbg50             # einen der skriptgesteuerten Treiber bauen und ausführen
-```
-
-Die meisten Fehler dieses Ports wurden so gefunden und behoben: eine Szene mit skriptgesteuerter Eingabe antreiben, Objektpositionen und Event-Traces ausgeben, mit dem Original vergleichen und dann auf dem Gerät bestätigen.
 
 ## 📌 Status und bekannte Probleme
 

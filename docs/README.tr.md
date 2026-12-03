@@ -1,6 +1,6 @@
 # iOS 6 için FNaF World
 
-[English](../README.md) | [Türkçe](README.tr.md) | [Deutsch](README.de.md)
+[🇬🇧 English](../README.md) | [🇹🇷 Türkçe](README.tr.md) | [🇩🇪 Deutsch](README.de.md)
 
 **İndir (imzasız IPA): [Game Jolt](https://gamejolt.com/games/fnafworldios6/1125065)**
 
@@ -18,7 +18,7 @@ Motor tek bir oyun için yazıldı. Başka Fusion oyunları çalışabilir, ama 
 
 ## 📑 İçindekiler
 
-1. [İndirme ve kurulum](#-indirme-ve-kurulum)
+1. [Kurulum ve indirme](#-kurulum-ve-indirme)
 2. [Performans](#-performans)
 3. [Mimari](#-mimari)
 4. [Paket boyutu](#-paket-boyutu)
@@ -26,14 +26,12 @@ Motor tek bir oyun için yazıldı. Başka Fusion oyunları çalışabilir, ama 
 6. [Kontroller](#-kontroller)
 7. [Debug menüsü](#-debug-menüsü)
 8. [Derlenmiş dosya doğrulaması](#-derlenmiş-dosya-doğrulaması)
-9. [Kaynaktan derleme](#-kaynaktan-derleme)
-10. [Depo yapısı](#-depo-yapısı)
-11. [Test ortamı](#-test-ortamı)
-12. [Durum ve bilinen sorunlar](#-durum-ve-bilinen-sorunlar)
-13. [Hukuki](#-hukuki)
-14. [Cihazdan görüntüler](#-cihazdan-görüntüler)
+9. [Depo yapısı](#-depo-yapısı)
+10. [Durum ve bilinen sorunlar](#-durum-ve-bilinen-sorunlar)
+11. [Hukuki](#-hukuki)
+12. [Cihazdan görüntüler](#-cihazdan-görüntüler)
 
-## 📥 İndirme ve kurulum
+## 📥 Kurulum ve indirme
 
 IPA bu depoda değil, [Game Jolt](https://gamejolt.com/games/fnafworldios6/1125065) üzerinden dağıtılır. **İmzasızdır**, bu yüzden kurmak için jailbreak'li bir cihaz gerekir:
 
@@ -137,27 +135,6 @@ Son derlemeden iOS çapraz araç zinciriyle (`lipo`, `otool`, `size`) ve bilgisa
 
 Özet: `Mach-O armv7 executable`, `LC_VERSION_MIN_IPHONEOS 6.0`, `__TEXT` 147.456 B, çalıştırılabilir dosya 195.260 B, WebKit veya JavaScriptCore bağlantısı 0. Bağlanan çerçeveler: UIKit, Foundation, QuartzCore, OpenGLES, CoreText, CoreGraphics, AVFoundation, AudioToolbox ve libz.
 
-## 🔨 Kaynaktan derleme
-
-Android APK'nızın kendi kopyası gerekir. Ondan hiçbir şey bu depoda dağıtılmaz.
-
-Gereksinimler: iOS çapraz araç zinciri olan bir Linux makinesi (`armv7-apple-ios6.0` hedefli clang ve ld; örneğin [cctools-port](https://github.com/tpoechtrager/cctools-port) ile derlenmiş) ve bir iPhoneOS SDK. `ios/build.sh` içindeki varsayılan yollar `~/tools/ios/swift/linux/iphone/bin` ve `~/tools/ios/sdks/iPhoneOS9.3.sdk`'dır; `TOOLCHAIN` ve `SDK` ile değiştirebilirsiniz. Ayrıca: `numpy` ve `pillow` kurulu Python 3, `unzip`, `ffmpeg`, `ffprobe` ve `bc`.
-
-```sh
-# 1. APK'nızı iOS varlık setine çevirin (yaklaşık 1,5 dakika).
-#    game.ccn, assets.pak, images.inf, masks.bin, ses, fontlar, ikonlar üretir
-#    (art/dog_cut.png varsa başlık ekranındaki gizli sürprizi de ekler).
-tools/prepare_assets.sh /path/to/your/game.apk
-
-# 2. İsteğe bağlı: başsız (headless) test ortamıyla kaydedilen doku ısınma listesi.
-tools/make_hot.sh                 # build/hot.bin yazar
-
-# 3. Derleyin ve imzasız IPA'yı paketleyin.
-cd ios && ./build.sh              # build/FW6-unsigned.ipa yazar
-```
-
-APK'dan türeyen her şey `build/`, `raw/`, `extracted/` ve `ios/resources/` içinde kalır; bunların hepsi git tarafından yok sayılır.
-
 ## 📁 Depo yapısı
 
 | Yol | İçerik |
@@ -169,19 +146,6 @@ APK'dan türeyen her şey `build/`, `raw/`, `extracted/` ve `ios/resources/` iç
 | `tools/` | Varlık hattı: CCN ayrıştırıcı, görsel çıkarma, pak oluşturucu, maske oluşturucu, ses dönüştürme, ikon yardımcıları |
 | `art/dog_cut.png` | Başlık ekranındaki gizli sürprizin özgün çizimi |
 | `docs/` | Banner, cihaz fotoğrafları, çevrilmiş README'ler |
-
-## 🧪 Test ortamı
-
-Motor masaüstünde yazılım çizicisiyle de derlenir; böylece davranış cihaz olmadan denetlenebilir:
-
-```sh
-cd engine
-make fwtest && ./fwtest 2 s90 pmenu.ppm   # 2. kareden başla, 90 adım çalıştır, görüntü kaydet
-make debug                                # -DFW_DEBUG, FWENV hata ayıklama anahtarlarını açar
-make dev/dbg50 && ./dev/dbg50             # betikli sürücülerden birini derle ve çalıştır
-```
-
-Bu portun hatalarının çoğu böyle bulundu ve düzeltildi: bir sahneyi betikli girdiyle sür, nesne konumlarını ve olay izlerini dök, orijinalin ne yaptığıyla karşılaştır, sonra cihazda doğrula.
 
 ## 📌 Durum ve bilinen sorunlar
 

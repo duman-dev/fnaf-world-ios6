@@ -1,6 +1,6 @@
 # FNaF World for iOS 6
 
-[English](README.md) | [Türkçe](docs/README.tr.md) | [Deutsch](docs/README.de.md)
+[🇬🇧 English](README.md) | [🇹🇷 Türkçe](docs/README.tr.md) | [🇩🇪 Deutsch](docs/README.de.md)
 
 **Download (unsigned IPA): [Game Jolt](https://gamejolt.com/games/fnafworldios6/1125065)**
 
@@ -26,12 +26,10 @@ The engine was written against this one game. Other Fusion titles may run, but e
 6. [Controls](#-controls)
 7. [Debug menu](#-debug-menu)
 8. [Binary verification](#-binary-verification)
-9. [Building from source](#-building-from-source)
-10. [Repository layout](#-repository-layout)
-11. [Test harness](#-test-harness)
-12. [Status and known issues](#-status-and-known-issues)
-13. [Legal](#-legal)
-14. [Device screenshots](#-device-screenshots)
+9. [Repository layout](#-repository-layout)
+10. [Status and known issues](#-status-and-known-issues)
+11. [Legal](#-legal)
+12. [Device screenshots](#-device-screenshots)
 
 ## 📥 Download and install
 
@@ -178,27 +176,6 @@ $ otool -L build/Payload/FW6.app/FW6 | grep -ciE 'webkit|JavaScriptCore'
 
 The executable is 195,260 bytes; `__text` is 93,600 bytes.
 
-## 🔨 Building from source
-
-You need your own copy of the Android APK. Nothing from it is distributed here.
-
-Requirements: a Linux machine with an iOS cross-toolchain (clang and ld targeting `armv7-apple-ios6.0`, for example built from [cctools-port](https://github.com/tpoechtrager/cctools-port)) and an iPhoneOS SDK. The default paths in `ios/build.sh` are `~/tools/ios/swift/linux/iphone/bin` and `~/tools/ios/sdks/iPhoneOS9.3.sdk`; override them with `TOOLCHAIN` and `SDK`. Also needed: Python 3 with `numpy` and `pillow`, `unzip`, `ffmpeg`, `ffprobe` and `bc`.
-
-```sh
-# 1. Convert your APK into the iOS asset set (about 1.5 minutes).
-#    Produces game.ccn, assets.pak, images.inf, masks.bin, audio, fonts, icons
-#    (and the title-screen easter egg when art/dog_cut.png is present).
-tools/prepare_assets.sh /path/to/your/game.apk
-
-# 2. Optional: texture warm-up list recorded with the headless harness.
-tools/make_hot.sh                 # writes build/hot.bin
-
-# 3. Compile and pack the unsigned IPA.
-cd ios && ./build.sh              # writes build/FW6-unsigned.ipa
-```
-
-Everything derived from the APK ends up in `build/`, `raw/`, `extracted/` and `ios/resources/`, all of which are git-ignored.
-
 ## 📁 Repository layout
 
 | Path | Contents |
@@ -210,19 +187,6 @@ Everything derived from the APK ends up in `build/`, `raw/`, `extracted/` and `i
 | `tools/` | Asset pipeline: CCN parser, image extraction, pak builder, mask builder, audio conversion, icon helpers |
 | `art/dog_cut.png` | Original artwork for the title-screen easter egg |
 | `docs/` | Banner, device photos, translated READMEs |
-
-## 🧪 Test harness
-
-The engine also builds on a desktop machine with a software renderer, so behaviour can be checked without a device:
-
-```sh
-cd engine
-make fwtest && ./fwtest 2 s90 pmenu.ppm   # start on frame 2, run 90 steps, write a snapshot
-make debug                                # -DFW_DEBUG enables the FWENV debug switches
-make dev/dbg50 && ./dev/dbg50             # build and run one of the scripted drivers
-```
-
-Most bugs in this port were found and fixed this way: drive a scene with scripted input, dump object positions and event traces, compare with what the original does, then confirm on the device.
 
 ## 📌 Status and known issues
 
