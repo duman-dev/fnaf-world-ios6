@@ -1,0 +1,59 @@
+# =====================================================================================
+# This repo holds ONLY our own code (engine/, ios/, tools/), our easter-egg art and docs/preview.png.
+# Nothing that comes from the game (or is derived from it) and no build output may ever be committed.
+# =====================================================================================
+
+# --- the game itself and everything derived from it ---------------------------------
+*.apk
+*.ipa
+*.obb
+*.ccn
+*.pak
+*.inf
+*.bin
+raw/
+extracted/
+jx/
+build/
+Payload/
+backups/
+
+# --- audio, fonts (copied / converted from the APK) -----------------------------------
+*.caf
+*.m4a
+*.mp3
+*.ogg
+*.wav
+*.aac
+*.ttf
+*.otf
+*.fsh
+*.vsh
+
+# --- images: block ALL by default, allow-list only what is ours or documents the project -----
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+!docs/banner.jpg
+!docs/screenshots/*.jpg
+!art/dog_cut.png
+!ios/resources/Default*.png
+
+# --- other art working files (dog source photo, icon drafts derived from the game icon) ---
+art/*
+!art/dog_cut.png
+
+# --- build output / archives / editor junk ----------------------------------------------
+*.o
+*.ppm
+*.zip
+*.tar
+*.tar.gz
+*.log
+__pycache__/
+.DS_Store
+engine/fwtest
+engine/dev/*
+!engine/dev/*.c
